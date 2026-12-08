@@ -18,6 +18,8 @@
 !**/README*
 !**/LICENSE*
 !**/CONTRIBUTING*
+!CHANGELOG*
+!Release-Notes*
 
 # Allow .github directories
 !.github/
