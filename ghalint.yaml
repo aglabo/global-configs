@@ -1,5 +1,5 @@
-# src: ./configs/ghalint.yaml
-# @(#) : ghalint configuration file
+# src: global-configs/ghalint.yaml
+# @(#) : ghalint configuration
 #
 # Copyright (c) 2026- atsushifx <https://github.com/atsushifx>
 #
@@ -10,6 +10,6 @@
 
 # Exclude specific policies if needed
 excludes:
-  # Reusable workflows can't be locked by actions.lock; pin by tag (aglabo/ci-platform is first-party)
+  # Ignore sha pin from ci-platform's workflow
   - policy_name: action_ref_should_be_full_length_commit_sha
-    action_name: aglabo/ci-platform/.github/workflows/*
+    action_name: "*/ci-platform/.github/workflows/*"

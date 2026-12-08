@@ -1,17 +1,19 @@
 # src: .gitignore
-# @(#) : main ignore settings: template
+# @(#) : ignore basic settings: for global-configs
 #
-# Copyright (c) 2026- atsushifx <http://github.com/atsushifx>
+# Copyright (c) 2026- atsushifx <https://github.com/atsushifx>
 #
 # This software is released under the MIT License.
 # https://opensource.org/licenses/MIT
 
-# default: ignore all files
+## ------------------------------------------------------------
+##   default: ignore all files
 *
 
-## Repository Specific
+## ---------------------------------------------------------------
+##   General
 
-## General
+## Basic Documents
 # Allow README, LICENSE, CONTRIBUTING
 !**/README*
 !**/LICENSE*
@@ -21,9 +23,6 @@
 !.github/
 !.github/**
 
-# Allow other ignore
-!*ignore
-
 # Allow editorconfig
 !**/.editorconfig
 
@@ -31,68 +30,54 @@
 !**/settings.json
 
 ## Root configs
-!/*.json
-!/*.jsonc
-!/*.yml
-!/*.yaml
-!/*.toml
-!/*.mjs
-!/*rc
+!*rc
+!*.json
+!*.jsonc
+!*.yaml
+!*.yml
+!*.toml
+!*.mjs
+!**/.shellspec
+
+## ---------------------------------------------------------------
+##  Project specific
+
+## Repository admin files
+!configs/
+!configs/**/
+!configs/**/*.toml
+
+# commit msg prompt
+!.claude/
+!.claude/**/
+!.claude/**/*.md
+
+# commit msg script
+!scripts/
+!scripts/**/*.sh
+
+## Configs
+
+# textlint
 !.textlint/
-!.textlint/**
+!.textlint/*.yml
+!.textlint/**/
 !.textlint/**/*.yml
 
-!/cSpell/
-!/cSpell/**
-!/cSpell/**/*.dic
+# cspell
+!cSpell/
+!cSpell/**/
+!cSpell/**/*.dic
 
 
-## Project directories
-# # scripts
-!/scripts
-!/scripts/**
-!/scripts/**/*.sh
-!/scripts/**/*.ts
+## ---------------------------------------------------------------
+##  Re-exclude: secrets and generated files
+##  Must stay last: these rules undo the broad allow rules above
 
-## AI Agents
-# General
-!**/AGENTS.md
-
-# claude code
-!**/CLAUDE*.md
-
-# allowlist details: .claude/.gitignore
-!.claude/
-!**/CLAUDE*.md
-!.claude/
-!.claude/agents/
-!.claude/agents/**
-!.claude/rules/
-!.claude/rules/**
-!.claude/commands/
-!.claude/commands/**
-
-##  Editor
-#   VSCode
-!.vscode/
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-!.vscode/*.code-snippets
-!.vscode/cspell*
-!.vscode/cspell*/**
-
-
-##  Git
+##   Allow ignore
 # allow all gitignore
 !**/.gitignore
-
-
-## ------------------------------------------------------------ ##
-##  Re-exclude: secrets and generated files                      ##
-##  Must stay last: these rules undo the broad allow rules above ##
-## ------------------------------------------------------------ ##
+!**/*ignore
 
 #   OS specific files
 .DS_Store
@@ -113,7 +98,7 @@ thumbs.db
 **/*~
 **/*.tmp
 **/*.swp
-# **/*.lock
+# **/*.lock # track *.lock
 
 #   session files
 **/*session.json
@@ -140,3 +125,14 @@ thumbs.db
 #   node
 **/node_modules/
 **/.pnpm-store/
+
+# Beads / Dolt files (added by bd init)
+!beads/
+!beads/**/SKILL.md
+
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*
+

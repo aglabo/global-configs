@@ -47,6 +47,8 @@ gpgsign
 gpt
 gsub
 gsudo
+jactionlint
+katex
 lefthook
 LIBSDIR
 linux
@@ -63,12 +65,12 @@ postgres
 prereq
 psql
 pwsh
+rcfile
 renovaterc
 RGR
 SCRIPTSDIR
 sdd
 secretlint
-jactionlint
 sed
 setgid
 setlocal
