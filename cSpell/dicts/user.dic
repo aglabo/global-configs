@@ -55,6 +55,7 @@ linux
 lsmcp
 mcp
 mergetool
+mkfifo
 MSYS
 nameserver
 noargs
