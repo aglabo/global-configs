@@ -1,0 +1,54 @@
+# src: lefthook.yml
+# @(#) : lefthook config
+#
+# Copyright (c) 2026- atsushifx <https://github.com/atsushifx>
+#
+# This software is released under the MIT License.
+# https://opensource.org/licenses/MIT
+
+min_version: 2.2.4
+
+# fail the hook instead of silently passing when lefthook is not found
+assert_lefthook_installed: true
+
+pre-commit:
+  parallel: true
+  commands:
+    betterleaks:
+      run: betterleaks dir --config betterleaks.toml
+
+    secretlint:
+      run: secretlint --no-gitignore --no-glob {staged_files}
+
+    actionslock:
+      glob:
+        - ".github/workflows/*.{yml,yaml}"
+        - ".github/workflows/actions.lock"
+        - ".github/actions/**/action.{yml,yaml}"
+      run: gh actions-lock --verify-local --no-interactive
+
+# runs even with --no-verify: never send the staged diff to the AI before scanning it
+prepare-commit-msg:
+  piped: true
+  commands:
+    betterleaks:
+      priority: 1
+      run: betterleaks git --pre-commit --staged
+
+    secretlint:
+      priority: 2
+      run: secretlint --no-gitignore --no-glob {staged_files}
+
+    prepare-message-script:
+      priority: 3
+      run: bash -c './scripts/prepare-commit-msg.sh --output "{1}"'
+
+# check commit message as Conventional Commit and for secrets
+commit-msg:
+  parallel: true
+  commands:
+    commitlint:
+      run: commitlint --config commitlint.config.mjs --edit
+
+    secretlint:
+      run: secretlint --stdinFileName=COMMIT_EDITMSG < {1}

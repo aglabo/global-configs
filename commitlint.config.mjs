@@ -1,7 +1,7 @@
-// src: configs/commitlint.config.mjs
+// src: global-configs/commitlint.config.mjs
 // @(#) : commitlint basic configuration
 //
-// Copyright (c) 2025- atsushifx <http://github.com/atsushifx>
+// Copyright (c) 2026- atsushifx <https://github.com/atsushifx>
 //
 // This software is released under the MIT License.
 // https://opensource.org/licenses/MIT
@@ -32,14 +32,14 @@ const BaseConfig = {
       'refactor', // Code change without fixing a bug or adding a feature
       'perf', // Performance improvement
       'ci', // CI/CD related change
-      'revert', // Reverting a previous commit
-      'build', // For build system or external dependencies
-      'style', // Non-functional code style changes (e.g., formatting, linting)
+      'revert', // for revert commit
 
       // === Custom additions ===
       'config', // (custom) For configuration changes
       'release', // (custom) For releases
       'merge', // (custom) For merge commits, especially when conflict resolution involved
+      'build', // (custom) For build system or external dependencies
+      'style', // (custom) Non-functional code style changes (e.g., formatting, linting)
       'deps', // (custom) Updating third-party dependencies (npm/yarn/etc.)
     ]],
     'subject-case': [2, 'never', ['start-case', 'pascal-case']], // etc

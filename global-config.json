@@ -1,0 +1,7 @@
+{
+  "name": "global-configs",
+  "description": "Shared development and CI configurations, designed to be included as a Git submodule",
+  "@(#)": "global-configs: shared development and CI configuration repository",
+  "version": "0.0.1",
+  "stage": "experimental"
+}
