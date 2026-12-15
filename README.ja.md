@@ -1,8 +1,8 @@
-[English](README.md) | 日本語
+日本語 | [English](README.md)
 
 # Global Configurations
 
-このリポジトリは、複数のプロジェクトとユーザーの開発環境で共通利用する開発・CI設定の管理元です。Git submodule として取り込み、各プロジェクトやユーザー共通設定から同じ設定ファイルを参照することを想定しています。
+このリポジトリは、複数のプロジェクトとユーザーの開発環境で共通利用する開発・CI 設定の管理元です。Git submodule として取り込み、各プロジェクトやユーザー共通設定から同じ設定ファイルを参照することを想定しています。
 
 ## 収録している設定
 
@@ -27,7 +27,7 @@ git submodule update --init --recursive
 
 プロジェクトでは、プロジェクト内の設定用ディレクトリに配置できます。ユーザー共通設定では、ホームディレクトリの設定を管理する Git リポジトリに `.config/global-configs` のようなパスで追加します。
 
-submodule を追加すると設定ファイルを参照できるようになりますが、ツールや GitHub Actions が自動でその設定を読み込むわけではありません。各ツール、runner、workflow に、submodule 内の設定ファイルを読むよう指定してください。利用側のリポジトリで実行する GitHub Actions workflow は、そのリポジトリの `.github/workflows` から実行されるように接続する必要があります。
+submodule を追加すると設定ファイルを参照できるようになりますが、ツールや GitHub Actions が自動でその設定を読み込むわけではありません。各ツール、runner、workflow に、submodule 内の設定ファイルを読むよう指定してください。利用側のリポジトリで実行する GitHub Actions workflow は、そのリポジトリの `.github/workflows` から実行されるように接続してください。
 
 ## 更新する
 
