@@ -1,5 +1,5 @@
 # src: global-configs/jactionlint.yaml
-# @(#) : jactionlint configuration
+# @(#) : jactionlint basic config
 #
 # Copyright (c) 2026- atsushifx <https://github.com/atsushifx>
 #
@@ -7,6 +7,7 @@
 # https://opensource.org/licenses/MIT
 
 # yaml-language-server: $schema=https://raw.githubusercontent.com/jdx/jactionlint/main/schema/jactionlint-config.json
+
 
 # Profile
 profile: default
