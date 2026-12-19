@@ -15,9 +15,11 @@ pre-commit:
   parallel: true
   commands:
     betterleaks:
-      run: betterleaks dir --config betterleaks.toml
+      run: bash runners/run-betterleaks.sh --staged
 
     secretlint:
+      # --no-gitignore: also scan ignored files added by `git add -f`
+      # --no-glob: treat names such as `[id].ts` as literal paths
       run: secretlint --no-gitignore --no-glob {staged_files}
 
     actionslock:
@@ -27,13 +29,43 @@ pre-commit:
         - ".github/actions/**/action.{yml,yaml}"
       run: gh actions-lock --verify-local --no-interactive
 
+    # lint changed documents only
+    lint-text:
+      glob: "*.{md,mdx,txt}"
+      run: pnpm run lint:text {staged_files}
+
+    lint-markdown:
+      glob: "*.{md,mdx}"
+      run: pnpm run lint:markdown {staged_files}
+
+    lint-spells:
+      glob: "*.{md,mdx,txt}"
+      run: pnpm run lint:spells {staged_files}
+
+pre-push:
+  parallel: true
+  commands:
+    # scan every outgoing commit: catches commits that skipped pre-commit
+    # (--no-verify, merge, rebase, cherry-pick) and secrets removed later.
+    # `{all_files}` keeps lefthook from skipping a push with no net file change.
+    # The runner ignores the file paths in this mode.
+    betterleaks:
+      run: bash runners/run-betterleaks.sh --outgoing "{1}" {all_files}
+
+    actionslock:
+      glob:
+        - ".github/workflows/*.{yml,yaml}"
+        - ".github/workflows/actions.lock"
+        - ".github/actions/**/action.{yml,yaml}"
+      run: gh actions-lock --verify --no-interactive
+
 # runs even with --no-verify: never send the staged diff to the AI before scanning it
 prepare-commit-msg:
   piped: true
   commands:
     betterleaks:
       priority: 1
-      run: betterleaks git --pre-commit --staged
+      run: bash runners/run-betterleaks.sh --staged
 
     secretlint:
       priority: 2
@@ -48,7 +80,7 @@ commit-msg:
   parallel: true
   commands:
     commitlint:
-      run: commitlint --config commitlint.config.mjs --edit
+      run: commitlint --config ./commitlint.config.mjs --edit
 
     secretlint:
       run: secretlint --stdinFileName=COMMIT_EDITMSG < {1}
