@@ -1,12 +1,12 @@
 ---
-title: "global-configs v0.0.1 Release Note"
-description: "Release Note: v0.0.1"
-version: "0.0.1"
-date: "2026-12-08"
+title: "global-configs v0.0.2 Release Note"
+description: "Release Note: v0.0.2"
+version: "0.0.2"
+date: "2026-12-19"
 summary:
-  - "Shared global configs for linters, formatters, git hooks, and spell checking"
-  - "Reusable workflows migrated to aglabo/ci-platform v0.9.3, with a new actions-lock job"
-  - "Commit-message generation, lefthook hooks, commitlint, and secret scanning set up"
+  - "arbitre config added alongside the jactionlint config"
+  - "Reusable workflows updated to aglabo/ci-platform v0.9.4"
+  - "global-config.json renamed to meta.json"
 breaking: false
 ---
 
@@ -15,61 +15,31 @@ breaking: false
   ja-technical-writing/max-comma,
   -->
 
-## global-configs v0.0.1 - 2026-12-08
+## global-configs v0.0.2 - 2026-12-19
 
-v0.0.1 is the first tagged release.
-It provides shared configuration for formatting, linting, spell checking, git hooks,
-commit messages, and CI workflow quality checks.
+v0.0.2 is a maintenance release.
+It adds an arbitre configuration, updates the CI reusable workflows,
+and tidies the project metadata, secret scanning, and documentation settings.
 
 ## Highlights
 
-### Formatter and linter configuration
+### arbitre configuration
 
-- Add `dprint.jsonc` with line width 120, indent width 2, and LF line endings
-  - Version-pinned plugins for typescript, json, markdown, yaml, toml, and shfmt
-- Add `ls-lint.yaml` for file and directory naming checks
-- Add `shellcheckrc` and track the root rc files
-- Unify the textlint `no-mix-dearu-desumasu` setting in block form
-- Tidy the headers and `src` paths of markdownlint and betterleaks
-
-### Git hooks with lefthook
-
-- `pre-commit`: run betterleaks, secretlint on staged files, and `gh actions-lock` in parallel
-- `prepare-commit-msg`: run betterleaks, secretlint, and `scripts/prepare-commit-msg.sh` in order
-- `commit-msg`: run commitlint and secretlint on `COMMIT_EDITMSG` in parallel
-- commitlint now treats `build` and `style` as custom types and keeps `revert` as a base type
-
-### Commit-message generation
-
-- Add `scripts/prepare-commit-msg.sh` for the `prepare-commit-msg` hook
-- Add the `commit-message-generator` agent, which writes Conventional Commits messages from staged diffs
-- Add `.claude/settings.json` for Claude Code
+- Add `arbitre.yaml`, based on `jactionlint.yaml`
+- Keep `jactionlint.yaml` for jactionlint support
 
 ### CI workflows
 
-- Bump the `aglabo/ci-platform` reusable workflows from v0.4.0 (SHA-pinned) to v0.9.3
-- Switch secret scanning from `ru-scan-betterleaks.yml` to `ru-scan-secrets.yml`
-- Add an `actions-lock` job and the generated `.github/workflows/actions.lock`
-- ghalint and jactionlint:
-  - Exclude ci-platform reusable workflows from SHA pinning with a wildcard
-  - Disable online checks
-  - Set `unpinned-uses` to warn and the `actions-lock` rule to error
-  - Lower `max-run-lines` from 120 to 100
-
-### Spell checking
-
-- Add `cspell.config.json` with the shared `user.dic` and `textlint.dic` dictionaries
-- Register terms such as `jactionlint` and `MSYS`
+- Bump the `aglabo/ci-platform` reusable workflows from v0.9.3 to v0.9.4
 
 ## Other Changes
 
-- Add `configs/cliff.toml` for git-cliff and `global-config.json`
-- Reorganize `.editorconfig` and `.gitignore`
-  - Add Beads and Dolt exclusions
-  - Track TOML files under `configs/` and the cSpell dictionary directory
-- Delete `secretlint.config.yaml`
+- Rename `global-config.json` to `meta.json`
+- Set `minVersion` in `betterleaks.toml` to `2.0.0` and remove `betterleaksMinVersion`
+- Exclude the English documents `README.md` and `.github/SECURITY.md` from textlint
+- Fix the language link order and wording in `README.ja.md`
 
 ## Migration
 
-No migration is required for this release.
-If you rely on `secretlint.config.yaml`, note that it has been removed from this repository.
+If you refer to `global-config.json`, change the reference to `meta.json`.
+`betterleaks.toml` now declares `2.0.0` as its minimum version, so check the betterleaks version you use.

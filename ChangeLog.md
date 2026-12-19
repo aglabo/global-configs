@@ -1,10 +1,10 @@
 ---
 title: "CHANGELOG"
-description: "ChangeLog: 0.0.1"
-version: "0.0.1"
-date: "2026-12-08"
+description: "ChangeLog: 0.0.2"
+version: "0.0.2"
+date: "2026-12-19"
 summary:
-  - "0.0.1: Initial release of the shared global configs: dprint, ls-lint, shellcheck, lefthook hooks, commit-message tooling, cSpell dictionaries, and CI migration to aglabo/ci-platform v0.9.3"
+  - "0.0.2: Add the arbitre config, rename the project metadata file to meta.json, and update CI to aglabo/ci-platform v0.9.4"
 ---
 
 <!-- textlint-disable
@@ -14,6 +14,23 @@ summary:
 <!-- markdownlint-disable line-length -->
 
 ## CHANGELOG
+
+## 0.0.2 - 2026-12-19
+
+### Documentation
+
+- Fix the language link order and wording in `README.ja.md`.
+
+### CI
+
+- Bump the `aglabo/ci-platform` reusable workflows from v0.9.3 to v0.9.4.
+
+### Config
+
+- Add `arbitre.yaml`, based on `jactionlint.yaml`, and keep `jactionlint.yaml` for jactionlint support.
+- Rename `global-config.json` to `meta.json`.
+- Set `minVersion` in `betterleaks.toml` to `2.0.0` and remove `betterleaksMinVersion`.
+- Exclude the English documents `README.md` and `.github/SECURITY.md` from textlint in `.textlintignore`.
 
 ## 0.0.1 - 2026-12-08
 
