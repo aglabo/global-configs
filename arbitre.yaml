@@ -1,0 +1,37 @@
+# src: global-configs/arbitre.yaml
+# @(#) : arbitre basic config
+#
+# Copyright (c) 2026- atsushifx <https://github.com/atsushifx>
+#
+# This software is released under the MIT License.
+# https://opensource.org/licenses/MIT
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jdx/arbitre/main/schema/arbitre-config.json
+
+
+# Profile
+profile: default
+
+# Online
+online: false
+
+# Rules
+rules:
+  missing-timeout: warn
+  require-shell: error
+
+  # Pin external actions through actions.lock.
+  # Allow refs for internally managed reusable workflows.
+  unpinned-uses:
+    level: error
+    policies:
+      "*": hash-pin
+      "aglabo/ci-platform/.github/workflows": ref-pin
+
+  # Validate actions.lock consistency.
+  actions-lock: error
+
+  # Keep inline scripts small and maintainable.
+  max-run-lines:
+    level: warn
+    max: 100
