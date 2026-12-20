@@ -93,7 +93,9 @@ is_spec_glob() {
 #   Matches with a path element exactly equal to node_modules are always excluded.
 # @arg $1 string Glob path pattern (e.g. runners/libs/__tests__/unit/*.spec.sh)
 # @stdout List of matching spec file paths; nothing when no file matches
-# @exitcode 0 always
+# @stderr Error when the search root cannot be entered
+# @exitcode 0 on success, including when no file matches
+# @exitcode 2 when the search root cannot be entered
 #
 expand_spec_glob() {
   local pattern="$1"
@@ -101,10 +103,15 @@ expand_spec_glob() {
   norm_pattern=$(to_slash_path "$pattern")
 
   local -a matches
-  # Use compgen -G for glob expansion (handles no-match gracefully)
-  mapfile -t matches < <(
-    cd "$SPEC_SEARCH_ROOT" && compgen -G "$norm_pattern" 2> /dev/null || true
-  )
+  local found
+  # Use compgen -G for glob expansion (handles no-match gracefully).
+  # Command substitution, not process substitution, so a failed cd is not lost
+  found=$(
+    cd "$SPEC_SEARCH_ROOT" || exit 2
+    compgen -G "$norm_pattern" 2> /dev/null || true
+  ) || return 2
+  mapfile -t matches <<< "$found"
+  _drop_empty_mapfile matches
 
   local f path
   for f in ${matches[@]+"${matches[@]}"}; do
@@ -177,6 +184,7 @@ _parse_args() {
 # @exitcode 0 on success (RESOLVED_SPEC_FILES may be empty)
 # @exitcode 1 no arguments given
 # @exitcode 2 an argument is neither a test type, a spec file nor a glob
+# @exitcode 3 spec discovery failed (the cause is already on stderr)
 #
 resolve_spec_files() {
   RESOLVED_SPEC_FILES=()
@@ -195,7 +203,10 @@ resolve_spec_files() {
   local test_type="$1"
   shift
   [[ $test_type == "system" ]] && SKIP_INTEGRATION_TESTS=0
-  mapfile -t RESOLVED_SPEC_FILES < <(get_spec_files "$test_type" "$@")
+  # Capture first: mapfile < <(...) would succeed even when discovery fails
+  local found
+  found=$(get_spec_files "$test_type" "$@") || return 3
+  mapfile -t RESOLVED_SPEC_FILES <<< "$found"
   _drop_empty_mapfile RESOLVED_SPEC_FILES
   return 0
 }
@@ -207,14 +218,17 @@ resolve_spec_files() {
 # @sideeffect Appends globs that matched nothing to UNMATCHED_SPEC_GLOBS
 # @sideeffect Sets UNKNOWN_SPEC_ARG to the rejected argument (exit code 2)
 # @exitcode 0 on success, 2 on an argument that is neither a spec file nor a glob
+# @exitcode 3 when glob expansion fails
 #
 _resolve_spec_paths() {
   local arg
   local -a matches
+  local found
   for arg in "$@"; do
     # A glob also ends in .spec.sh, so test for it before the plain spec file
     if is_spec_glob "$arg"; then
-      mapfile -t matches < <(expand_spec_glob "$arg")
+      found=$(expand_spec_glob "$arg") || return 3
+      mapfile -t matches <<< "$found"
       _drop_empty_mapfile matches
       if [[ ${#matches[@]} -eq 0 ]]; then
         UNMATCHED_SPEC_GLOBS+=("$arg")
@@ -266,7 +280,7 @@ run_shellspec() {
 # @description Main entry point for running ShellSpec tests
 # @arg $@ Command line arguments (test type, paths and options)
 # @stderr Errors for invalid arguments; warnings when no spec file is found
-# @exitcode 1 on an invalid argument
+# @exitcode 1 on an invalid argument or when spec discovery fails
 # @exitcode Exit code from ShellSpec otherwise (0 when no spec file is found)
 #
 # @example
@@ -306,6 +320,10 @@ main() {
     0) ;;
     1)
       printf 'Error: No arguments given.\n' >&2
+      exit 1
+      ;;
+    3)
+      printf 'Error: Spec file discovery failed.\n' >&2
       exit 1
       ;;
     *)
