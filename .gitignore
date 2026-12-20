@@ -1,5 +1,5 @@
 # src: .gitignore
-# @(#) : ignore basic settings: for global-configs
+# @(#) : git ignore settings: for global-configs
 #
 # Copyright (c) 2026- atsushifx <https://github.com/atsushifx>
 #
@@ -8,18 +8,22 @@
 
 ## ------------------------------------------------------------
 ##   default: ignore all files
+# ignore all
 *
 
 ## ---------------------------------------------------------------
-##   General
+##   General settings, docuements
 
 ## Basic Documents
 # Allow README, LICENSE, CONTRIBUTING
 !**/README*
 !**/LICENSE*
 !**/CONTRIBUTING*
-!CHANGELOG*
-!Release-Notes*
+
+# Allow version up documents
+!**/CHANGELOG*
+!**/ChangeLog*
+!**/Release-Note*
 
 # Allow .github directories
 !.github/
@@ -28,58 +32,112 @@
 # Allow editorconfig
 !**/.editorconfig
 
-# Allow settings
-!**/settings.json
-
 ## Root configs
-!*rc
+# allow on ext
 !*.json
 !*.jsonc
 !*.yaml
 !*.yml
 !*.toml
 !*.mjs
+!*rc
+!*spec
+
+# allow pnpm packages
+!**/package.json
+!**/pnpm-lock.yaml
+
+# allow shell settings
 !**/.shellspec
 
-## ---------------------------------------------------------------
-##  Project specific
-
-## Repository admin files
+## Project general directories, configs, scripts
+# config files
 !configs/
 !configs/**/
+!configs/**/*.json
+!configs/**/*.yml
+!configs/**/*.yaml
 !configs/**/*.toml
+!configs/**/*rc
+!configs/**/*.js
+!configs/**/*.mjs
 
-# commit msg prompt
+## Scripts
+# runners (for pnpm scripts)
+!/runners
+!/runners/**/
+!/runners/**/*.sh
+!/runners/**/*.ts
+
+# scripts (develop environment, ...)
+!/scripts
+!/scripts/**/
+!/scripts/**/*.sh
+!/scripts/**/*.ts
+
+# Documents
+!/docs/
+!/docs/**/
+!/docs/**/*.md
+!/docs/**/*.mdx
+
+
+## AI Agents
+# AI Agents general
+!**/AGENT.md
+!**/CLAUDE*.md
+
+# allowlist details: .claude/.gitignore
 !.claude/
 !.claude/**/
 !.claude/**/*.md
 
-# commit msg script
-!scripts/
-!scripts/**/*.sh
+##  Editor
+#   VSCode
+!.vscode/
+!.vscode/**/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
 
-## Configs
 
+# cspell settings, dictionaries
+!.vscode/cspell*
+!.vscode/cspell*/**/
+!.vscode/cspell*/**/*.dic
+
+## ----------------------------------------------------------------
+##   Project Specific
+
+## Shared configs
 # textlint
 !.textlint/
-!.textlint/*.yml
 !.textlint/**/
 !.textlint/**/*.yml
 
-# cspell
+# cspell shared dictionaries
 !cSpell/
 !cSpell/**/
 !cSpell/**/*.dic
 
 
 ## ---------------------------------------------------------------
-##  Re-exclude: secrets and generated files
-##  Must stay last: these rules undo the broad allow rules above
+##   Allow settings/ignore
 
-##   Allow ignore
+
+# Allow settings
+!**/settings.json
+**/*.local.*
+
 # allow all gitignore
 !**/.gitignore
 !**/*ignore
+
+## ---------------------------------------------------------------
+##  Re-exclude: secrets and generated files
+##  Must stay last: these rules undo the broad allow rules above
 
 #   OS specific files
 .DS_Store
@@ -120,21 +178,18 @@ thumbs.db
 **/*api-key*
 **/*api_key*
 
-#   temporary directories
+# temporary directories
 **/temp
 **/tmp
 
-#   node
+# node
 **/node_modules/
+**/dist/
 **/.pnpm-store/
 
 # Beads / Dolt files (added by bd init)
-!beads/
-!beads/**/SKILL.md
-
-.dolt/
-*.db
-.beads-credential-key
-.beads/proxieddb/
-*.gate.lock*
-
+!.beads/
+!.beads/**/
+!.beads/config.yaml
+!.beads/issues.jsonl
+!.beads/**/SKILL.md

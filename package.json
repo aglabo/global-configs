@@ -1,0 +1,45 @@
+{
+  "name": "@aglabo/global-configs",
+  "version": "0.0.2",
+  "private": true,
+  "description": "Shared development and CI configurations, designed to be included as a Git submodule",
+  "keywords": [
+    "config",
+    "shared-config",
+    "development",
+    "ci",
+    "lint",
+    "git-submodule"
+  ],
+  "homepage": "https://github.com/aglabo/global-configs#readme",
+  "bugs": "https://github.com/aglabo/global-configs/issues",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aglabo/global-configs.git"
+  },
+  "license": "MIT",
+  "author": "atsushifx",
+  "type": "module",
+  "scripts": {
+    "prepare": "bash ./scripts/setup-dev-env.sh",
+    "scan:secrets": "concurrently --raw --group \"bash runners/run-betterleaks.sh\" \"secretlint\"",
+    "check:dprint": "dprint check --list-different",
+    "check:dprint:diff": "dprint check",
+    "format:dprint": "dprint fmt",
+    "lint:gha": "concurrently --raw --group \"pnpm run lint:gha:actions\" \"pnpm run lint:gha:workflows\"",
+    "lint:gha:actions": "bash runners/run-actionlint.sh ",
+    "lint:gha:workflows": "concurrently --raw --group \"bash runners/run-ghalint.sh run\" \"bash runners/run-ghalint.sh act\"",
+    "lint:spells": "cspell --config .vscode/cspell.json --cache --cache-location .cache/cspell/cSpellCache ",
+    "lint:text": "cross-env MSYS='NOGLOB' bash runners/run-textlint.sh ",
+    "lint:markdown": "cross-env MSYS='NOGLOB' bash runners/run-markdownlint.sh "
+  },
+  "devDependencies": {
+    "@commitlint/config-conventional": "^21.3.0"
+  },
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "pnpm": ">=12"
+  },
+  "@(#)": "global-configs: shared development and CI configuration repository",
+  "stage": "experimental"
+}

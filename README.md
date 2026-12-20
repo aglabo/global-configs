@@ -1,8 +1,13 @@
+<!-- markdownlint-disable first-line-h1 -->
+
 English | [日本語](README.ja.md)
 
 # Global Configurations
 
-This repository is the shared source for development and CI configuration used across projects and the user's development environment. It is designed to be included as a Git submodule so that projects and user-level configuration can refer to one maintained set of files.
+This repository is the shared source for development and CI configuration
+used across projects and the user's development environment.
+It is designed to be included as a Git submodule
+so that projects and user-level configuration can refer to one maintained set of files.
 
 ## What is included
 
@@ -25,9 +30,15 @@ git submodule add https://github.com/aglabo/global-configs.git path/to/global-co
 git submodule update --init --recursive
 ```
 
-For a project, the submodule can live under a project configuration directory. For user-level settings, add it to the Git repository that manages your home-directory configuration, at a path such as `.config/global-configs`.
+For a project, the submodule can live under a project configuration directory.
+For user-level settings, add it to the Git repository that manages your home-directory configuration,
+at a path such as `.config/global-configs`.
 
-A submodule makes these files available in the host repository; it does not automatically make tools or GitHub Actions discover them. Configure each tool, runner, or workflow to read the relevant file from the submodule path. GitHub Actions workflows that should run in a consuming repository must be wired into that repository's `.github/workflows` directory.
+A submodule makes these files available in the host repository;
+it does not automatically make tools or GitHub Actions discover them.
+Configure each tool, runner, or workflow to read the relevant file from the submodule path.
+GitHub Actions workflows that should run in a consuming repository
+must be wired into that repository's `.github/workflows` directory.
 
 ## Updating
 
