@@ -1,4 +1,10 @@
-日本語 | [English](README.md)
+<!-- markdownlint-disable first-line-h1 -->
+
+<!-- textlint-disable ja-technical-writing/ja-no-mixed-period -->
+
+[English](README.md) | 日本語
+
+<!-- textlint-enable -->
 
 # Global Configurations
 
@@ -27,7 +33,9 @@ git submodule update --init --recursive
 
 プロジェクトでは、プロジェクト内の設定用ディレクトリに配置できます。ユーザー共通設定では、ホームディレクトリの設定を管理する Git リポジトリに `.config/global-configs` のようなパスで追加します。
 
-submodule を追加すると設定ファイルを参照できるようになりますが、ツールや GitHub Actions が自動でその設定を読み込むわけではありません。各ツール、runner、workflow に、submodule 内の設定ファイルを読むよう指定してください。利用側のリポジトリで実行する GitHub Actions workflow は、そのリポジトリの `.github/workflows` から実行されるように接続してください。
+submodule を追加すると設定ファイルを参照できるようになりますが、ツールや GitHub Actions が自動でその設定を読み込むわけではありません。
+各ツール、runner、workflow に、submodule 内の設定ファイルを読むよう指定してください。
+利用側のリポジトリで実行する GitHub Actions workflow は、そのリポジトリの `.github/workflows` から実行されるように接続してください。
 
 ## 更新する
 
